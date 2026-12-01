@@ -1,0 +1,1 @@
+{"version":3,"file":"treasure.model.d.ts","sourceRoot":"","sources":["treasure.model.ts"],"names":[],"mappings":"AAAA,OAAiB,EAAE,QAAQ,EAAE,MAAM,UAAU,CAAC;AAE9C,MAAM,WAAW,SAAU,SAAQ,QAAQ;IACzC,IAAI,EAAE,MAAM,CAAC;IACb,QAAQ,EAAE,MAAM,CAAC;IACjB,KAAK,EAAE,MAAM,CAAC;IACd,WAAW,CAAC,EAAE,MAAM,CAAC;CACtB;AAQD,eAAO,MAAM,QAAQ,KAAsF,CAAC"}
