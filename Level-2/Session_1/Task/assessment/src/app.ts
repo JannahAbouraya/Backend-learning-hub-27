@@ -20,7 +20,7 @@ app.use(logger);
 
 app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
 
-app.use("/auth", authMiddleware);
+app.use("/auth", authRouter);
 app.use("/treasures", treasureRouter);
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
