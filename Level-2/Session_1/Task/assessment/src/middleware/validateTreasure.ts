@@ -16,7 +16,9 @@ export const validateTreasure = (
     typeof category !== "string" ||
     typeof value !== "number" ||
     Number.isNaN(value)
-  )
+  ) {
     res.status(400).json({ message: "Invalid treasure data." });
+    return;
+  }
   next();
 };

@@ -61,7 +61,7 @@ export const getTreasureById = async (
     const treasure = await Treasure.findById(req.params.id);
 
     if (!treasure)
-      return res.status(404).json({ message: "Treasure nto found." });
+      return res.status(404).json({ message: "Treasure not found." });
 
     return res.status(200).json({ treasure });
   } catch (error) {

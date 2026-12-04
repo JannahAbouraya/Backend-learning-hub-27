@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { User } from "../models/user.model";
-import bycrpt from "bcrypt";
+import bcrypt from "bcrypt";
 import { generateToken } from "../utils/token";
 
 export const register = async (
@@ -27,10 +27,7 @@ export const register = async (
       return res.status(400).json({ message: "Email Already Exists." });
     }
 
-    const hash = await bycrpt.hash(
-      password,
-      process.env.BYCRYPT_SALT as string,
-    );
+    const hash = await bcrypt.hash(password, 10);
 
     await User.create({ name, email, password: hash });
 
@@ -55,7 +52,7 @@ export const login = async (req: Request, res: Response): Promise<Response> => {
 
     if (!user) return res.status(401).json({ message: "Invalid Credentials." });
 
-    const match = bycrpt.compare(password, user.password);
+    const match = await bcrypt.compare(password, user.password);
 
     if (!match)
       return res.status(401).json({ message: "Invalid Credentials." });
